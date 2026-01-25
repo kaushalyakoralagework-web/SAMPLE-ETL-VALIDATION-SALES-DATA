@@ -1,3 +1,8 @@
+## 🧪 Purpose
+## ETL Overview
+This project validates a sample ETL pipeline where sales data is extracted from a CSV file,
+validated against business and data quality rules, and prepared for loading into analytics systems.
+
 
 ## 🧪 Data Validation Test Cases
 

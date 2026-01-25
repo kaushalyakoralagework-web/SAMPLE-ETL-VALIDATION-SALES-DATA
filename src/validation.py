@@ -16,7 +16,43 @@ def validation_result(
         "Message":message
     }
     
+# row count validation
 
+def validate_row_count(df:pd.DataFrame)->Dict:
+    if(len(df)==0):
+        return{
+           "Validation":"Row count validation",
+            "Test Status":"FAILED",
+            "Test Sevirity":"HIGH",
+            "Message":f"data is not found in source file" 
+        }  
+    else:
+        return{
+            "Validation":"Row count validation",
+            "Test Status":"PASSED",
+            "Test Sevirity":"HIGH",
+            "Message":f"{len(df)} records are available"
+        }  
+
+
+#sales amount aggreate
+
+def validate_sales_amount(df:pd.DataFrame)->Dict:
+    toatal_sales=df["Sales"].sum()
+    if(toatal_sales<=0):
+        return{
+            "Validation":"Sales total validation",
+            "Test Status":"FAILED",
+            "Test Sevirity":"HIGH",
+            "Message":f"source doesn't contain accurate sales information"
+        }
+    else:
+        return{
+            "Validation":"Sales total validation",
+            "Test Status":"PASSESD",
+            "Test Sevirity":"HIGH",
+            "Message":f"{toatal_sales} sales added in the source"
+        }
 # schema validation - missing columns
 def validate_all_mandotary_columns_exists(df:pd.DataFrame,expect_columns:List[str])->Dict:
     missing_columns=set(expect_columns)-set(df.columns)
@@ -122,6 +158,8 @@ def run_all_validations(df:pd.DataFrame)->List[Dict]:
     expected_columns=["Row ID","Order ID","Order Date","Ship Date","Ship Mode","Customer ID","Customer Name","Segment","Country","City","State","Postal Code","Region","Product ID","Category","Sub-Category","Product Name","Sales","Quantity","Discount","Profit"]    
     mandatory_columns=["Order ID","Order Date","Ship Date","Ship Mode","Customer ID","Customer Name","Country","City","State","Postal Code","Region","Product ID","Category","Sub-Category","Product Name","Sales","Quantity","Discount","Profit"]  
 
+    result.append(validate_row_count(df))
+    result.append(validate_sales_amount(df))
     result.append(validate_all_mandotary_columns_exists(df,expected_columns))
     result.append(validate_extra_column_exists(df,expected_columns))
     result.append(validate_null_values(df,mandatory_columns))
